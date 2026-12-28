@@ -87,6 +87,14 @@ elephant_client.start_client()
 - **Function**: Close TCP connection
 - **Parameters**: None
 
+**def get_ip()**:
+- **Function**: Get the IP address and port of the currently connected robot
+- **Parameters**: None
+
+**def set_ip(host, port)**:
+- **Function**: Set the robot IP address and port
+- **Parameters**: Robot IP address (string type), port
+
 **def send_command(command)**:
 - **Function**: Send instructions to the server
 - **Parameter**: instruction (string type)
@@ -111,9 +119,29 @@ elephant_client.start_client()
 - **Function**: Request the current joint angle information from the server
 - **Parameters**: None
 
+**def get_angle(joint)**:
+- **Function**: Get the angle of the specified joint
+- **Parameters**: Specify the joint [0 represents j1, 1 represents j2, 2 represents j3, 3 represents j4, 4 represents j5, 5 represents j6]
+
 **def get_coords()**:
 - **Function**: Request the current Cartesian pose information from the server
 - **Parameters**: None
+
+**def get_coord(axis)**:
+- **Function**: Get the coordinate value of the specified axis
+- **Parameters**: Cartesian position of the robot [0 represents x, 1 represents y, 2 represents z, 3 represents rx, 4 represents ry, 5 represents rz]
+
+**def get_tool_coords()**:
+- **Function**: Get the current coordinates in the tool coordinate system
+- **Parameters**: None
+
+**def set_tool_reference(tool_reference)**:
+- **Function**: Set the tool coordinate system
+- **Parameters**: Tool coordinate system (list type)
+
+**def write_tool_coords(tool_coords, speed)**:
+- **Function**: Send coordinates in the tool coordinate system to move the robot arm to the specified point
+- **Parameters**: Pose in the tool coordinate system (list type), robot arm movement speed: [0-6000]
   
 **def get_speed()**:
 - **Function**: Request the robot movement rate from the server
@@ -127,6 +155,10 @@ elephant_client.start_client()
 - **Function**: Power off the robot
 - **Parameters**: None
 
+**def is_power_on()**:
+- **Function**: Check whether the robot is powered on
+- **Parameters**: None
+
 **def check_running()**:
 - **FEATURE**: Check if the bot is running
 - **Parameters**: None
@@ -135,8 +167,24 @@ elephant_client.start_client()
 - **Function**: Get robot status
 - **Parameters**: None
 
+**def get_robot_state()**:
+- **Function**: Get the current robot status
+- **Parameters**: None
+
+**def is_collision_detected()**:
+- **Function**: Check whether a collision is detected
+- **Parameters**: None
+
+**def recover_robot()**:
+- **Function**: Recover after a collision or other error is detected
+- **Parameters**: None
+
 **def read_next_error(data)**:
 - **FEATURE**: Robot error detection
+- **Parameters**: None
+
+**def clear_all_errors()**:
+- **Function**: Clear all robot error information
 - **Parameters**: None
   
 **def write_coords(coords,speed)**:
@@ -159,6 +207,14 @@ elephant_client.start_client()
 - **FEATURE**: Set speed
 - **Parameter**: target speed
 
+**def send_feed_override(override)**:
+- **Function**: Set the feed rate override
+- **Parameters**: Feed rate override [0-100]
+
+**def set_upside_down(up_down)**:
+- **Function**: Set the robot upside-down mode
+- **Parameters**: True to enable, False to disable
+
 **def set_carte_torque_limit(axis_str, value)**:
 - **Function**: Set the torque limit of the robot
 - **Parameters**: x/y/z/rx /ry/rz, torque
@@ -167,6 +223,10 @@ elephant_client.start_client()
 - **FEATURE**: Set the robot's payload
 - **Parameter**: Range 0.0 ~ 2.0
 
+**def get_payload()**:
+- **Function**: Get the robot payload
+- **Parameters**: None
+
 **def start_robot()**:
 - **Function**: Turn on the robot enable
 - **Parameters**: None
@@ -174,6 +234,14 @@ elephant_client.start_client()
 **def _state_off()**:
 - **Function**: Disable Enable
 - **Parameters**: None
+
+**def enable_manual_brake_control(enable=True)**:
+- **Function**: Enable or disable manual brake control
+- **Parameters**: `enable` (optional): True to enable, False to disable, default is True
+
+**def release_joint_brake(joint, release=True)**:
+- **Function**: Release or lock the brake of the specified joint
+- **Parameters**: Specify the joint [0 represents j1, 1 represents j2, 2 represents j3, 3 represents j4, 4 represents j5, 5 represents j6], True to release, False to lock
 
 **def task_stop()**:
 - **Function**: Task Pause
@@ -186,6 +254,10 @@ elephant_client.start_client()
 **def jog_coord(axis_str, direction, speed)**:
 - **Function**: Control the robot to continuously move in the specified coordinate axis direction
 - **Parameter**: Cartesian direction [x/y/z/rx/ry/rz], mainly controls the direction of movement of the robot arm [-1=negative direction, 0=stop, 1=positive direction], robot speed of movement
+
+**def set_free_move_mode(on=True)**:
+- **Function**: Enable or disable free move mode
+- **Parameters**: `on` (optional): True to enable, False to disable, default is True
   
 **def get_digital_in(pin_number)**:
 - **Function**: Get input pin signal
@@ -198,6 +270,18 @@ elephant_client.start_client()
 **def set_digital_out(pin_number, pin_signal)**:
 - **Function**: Set output pin signal
 - **Parameters**: Pin number [0 ~ 5 corresponds to the base electrical interface OUT 1 ~ 6; 16 ~ 17 corresponds to the end of the robot electrical interface OUT 1 ~ 2], pin status [0=low level, 1=high level]
+
+**def get_analog_in(pin_number)**:
+- **Function**: Get the analog input pin value
+- **Parameters**: Pin number [0-63]
+
+**def get_analog_out(pin_number)**:
+- **Function**: Get the analog output pin value
+- **Parameters**: Pin number [0-63]
+
+**def set_analog_out(pin_number, pin_value)**:
+- **Function**: Set the analog output pin value
+- **Parameters**: Pin number [0-63], pin value
   
 **def get_acceleration()**:
 - **Function**: Get the acceleration of the robot
@@ -211,6 +295,10 @@ elephant_client.start_client()
 - **Function**: Wait until the last motion command is completed (**This API function must be added after all motion API functions**)
 - **Parameters**: None
 
+**def is_in_position(coords, jog_mode)**:
+- **Function**: Check whether the robot has reached the specified position
+- **Parameters**: Coordinates or angles (list type), motion mode [0 represents angles, 1 represents coordinates]
+
 **def wait(seconds)**:
 - **Function**: Waiting time (in seconds)
 - **Parameters**: None
@@ -223,9 +311,41 @@ elephant_client.start_client()
 - **Function**: Get the value of a variable
 - **Parameter**: variable name (string type)
 
+**def program_open(file_path)**:
+- **Function**: Open a program file on the robot
+- **Parameters**: Program file path (string type)
+
+**def program_run(start_line)**:
+- **Function**: Run the program from the specified line
+- **Parameters**: Start line number, the first line is 0
+
+**def read_text_file(remote_filename)**:
+- **Function**: Read the content of a text file on the robot
+- **Parameters**: File path on the robot (string type)
+
+**def upload_file(local_filename, remote_filename)**:
+- **Function**: Upload a file to the robot
+- **Parameters**: Local file path (string type), file path on the robot (string type)
+
 **def jog_relative(joint_id, angle, speed, mode)**:
 - **Function**: relative movement from the current position to a certain coordinate axis direction, or relative movement from the current joint angle to a certain joint angle
 - **Parameter**: relative movement direction or angle ['J1'——'J6', 'X', 'Y', 'Z', 'RX', 'RY', 'RZ'], relative movement distance or angle, movement speed, movement mode [0 or 1]
+
+**def init_ele_gripper()**:
+- **Function**: Initialize the electric gripper
+- **Parameters**: None
+
+**def set_ele_gripper_open()**:
+- **Function**: Fully open the electric gripper
+- **Parameters**: None
+
+**def set_ele_gripper_close()**:
+- **Function**: Fully close the electric gripper
+- **Parameters**: None
+
+**def set_gripper_enabled(enabled)**:
+- **Function**: Set adaptive gripper enable
+- **Parameters**: 0 or 1 [0 represents disable, 1 represents enable]
 
 **def set_gripper_mode(mode)**:
 - **Function**: set the adaptive gripper control mode
@@ -246,6 +366,14 @@ elephant_client.start_client()
 **def get_joint_current(joint)**:
 - **Function**: Get the current of each joint
 - **Parameter**: Joint [0-5]
+
+**def get_joint_loss_pkg(joint_number)**:
+- **Function**: Get the packet loss count of the specified joint
+- **Parameters**: Specify the joint [0 represents j1, 1 represents j2, 2 represents j3, 3 represents j4, 4 represents j5, 5 represents j6]
+
+**def set_servos_calibration()**:
+- **Function**: Calibrate the current pose as the robot zero position
+- **Parameters**: None
 
 **def force_get_firmware(ID)**:
 - **Function**: Obtain the firmware version of the force control gripper
@@ -323,6 +451,22 @@ elephant_client.start_client()
 - **Function**: Set the absolute angle of the force control gripper
 - **Parameter**: Claw ID [1-254], angle [0-100]
 
+**def force_pause(ID)**:
+- **Function**: Pause force control gripper movement
+- **Parameters**: Claw ID [1-254]
+
+**def force_resume(ID)**:
+- **Function**: Resume force control gripper movement
+- **Parameters**: Claw ID [1-254]
+
+**def force_stop(ID)**:
+- **Function**: Stop force control gripper movement
+- **Parameters**: Claw ID [1-254]
+
+**def froce_get_queuecount(ID)**:
+- **Function**: Get the command queue count of the force control gripper
+- **Parameters**: Claw ID [1-254]
+
 **def hand_get_modified(ID)**:
 - **Function**: Get updated versions of the three finger dexterous hand
 - **Parameter**: Claw ID [1-254]
@@ -382,6 +526,22 @@ elephant_client.start_client()
 - **Function**: Obtain the total joint angle of a three finger dexterous hand
 - **Parameter**: Claw ID [1-254]
 
+**def get_five_fingers_angles(ID)**:
+- **Function**: Get all joint angles of the five-finger dexterous hand
+- **Parameters**: Claw ID [0-255]
+
+**def set_five_fingers_angles(ID, angles)**:
+- **Function**: Set all joint angles of the five-finger dexterous hand
+- **Parameters**:
+  - Claw ID [0-255]
+  - Angle:
+      - Joint 1: range 2.26~36.76°
+      - Joint 2: range 100.22~178.37°
+      - Joint 3: range 97.81~176.06°
+      - Joint 4: range 101.38~176.54°
+      - Joint 5: range 98.84~174.86°
+      - Joint 6: range 0~90°
+
 **def hand_set_catch(ID，pose, value, num=0)**:
 - **Function**: Set three finger dexterous hand gesture movements
 - **Parameters**: Claw ID [1-254], mode [0-4], threshold [0-5, threshold [0-20]] when mode is 4, idle flag [When the num parameter is added to the function, the joint of the gesture motion will move along with other joints, and only the joint of the corresponding mode will move without the num parameter]
@@ -401,6 +561,10 @@ elephant_client.start_client()
 **def get_end_bt_status()**:
 - **Function**: Retrieve the button status of the 630 terminal ATOM firmware
 - **Parameter**: None
+
+**def set_end_color(red, green, blue)**:
+- **Function**: Set the end ATOM light color
+- **Parameters**: Red [0-255], green [0-255], blue [0-255]
 
 ---
 [← Previous page](../6-SDKDevelopment.md) | [Next page →](./python_demo.md)
