@@ -145,6 +145,14 @@ elephant_client.start_client()
 - **功能**：关闭TCP连接
 - **参数**：无
 
+**def get_ip()**:
+- **功能**：获取当前连接的机器人IP地址和端口
+- **参数**：无
+
+**def set_ip(host, port)**:
+- **功能**：设置机器人IP地址和端口
+- **参数**：机器人IP地址（字符串类型），端口
+
 **def send_command(command)**:
 - **功能**：发送指令给服务器
 - **参数**：指令(字符串类型)
@@ -169,9 +177,29 @@ elephant_client.start_client()
 - **功能**：向服务器请求当前各个关节角度信息
 - **参数**：无
 
+**def get_angle(joint)**:
+- **功能**：获取指定关节的角度
+- **参数**：指定关节[0代表j1,1代表j2,2代表j3,3代表j4,4代表j5,5代表j6]
+
 **def get_coords()**:
 - **功能**：向服务器请求当前笛卡尔位姿信息
 - **参数**：无
+
+**def get_coord(axis)**:
+- **功能**：获取指定坐标轴的坐标值
+- **参数**：机器人笛卡尔位置[0代表x,1代表y,2代表z,3代表rx,4代表ry,5代表rz]
+
+**def get_tool_coords()**:
+- **功能**：获取工具坐标系下的当前坐标
+- **参数**：无
+
+**def set_tool_reference(tool_reference)**:
+- **功能**：设置工具坐标系
+- **参数**：工具坐标系（列表类型）
+
+**def write_tool_coords(tool_coords, speed)**:
+- **功能**：发送工具坐标系下的坐标，让机械臂移动到指定点
+- **参数**：工具坐标系下的位姿（列表类型），机械臂运动的速度:[0-6000]
   
 **def get_speed()**:
 - **功能**：向服务器请求机器人运动速率
@@ -185,6 +213,10 @@ elephant_client.start_client()
 - **功能**：机器人下电
 - **参数**：无
 
+**def is_power_on()**:
+- **功能**：检查机器人是否上电
+- **参数**：无
+
 **def check_running()**:
 - **功能**：检查机器人是否在运行
 - **参数**：无
@@ -193,8 +225,24 @@ elephant_client.start_client()
 - **功能**：获取机器人状态
 - **参数**：无
 
+**def get_robot_state()**:
+- **功能**：获取机器人当前状态
+- **参数**：无
+
+**def is_collision_detected()**:
+- **功能**：检查是否检测到碰撞
+- **参数**：无
+
+**def recover_robot()**:
+- **功能**：检测到碰撞或其他错误后恢复
+- **参数**：无
+
 **def read_next_error(data)**:
 - **功能**：机器人错误检测
+- **参数**：无
+
+**def clear_all_errors()**:
+- **功能**：清除机器人所有错误信息
 - **参数**：无
   
 **def write_coords(coords,speed)**:
@@ -217,6 +265,14 @@ elephant_client.start_client()
 - **功能**：设置速度
 - **参数**：目标速度
 
+**def send_feed_override(override)**:
+- **功能**：设置进给倍率
+- **参数**：进给倍率[0-100]
+
+**def set_upside_down(up_down)**:
+- **功能**：设置机器人倒置模式
+- **参数**：True 启用，False 禁用
+
 **def set_carte_torque_limit(axis_str, value)**:
 - **功能**：设置机器人的扭矩限制
 - **参数**：x/y/z/rx /ry/rz,扭矩
@@ -225,6 +281,10 @@ elephant_client.start_client()
 - **功能**：设置机器人的有效负载
 - **参数**：范围 0.0 ~ 2.0
 
+**def get_payload()**:
+- **功能**：获取机器人的有效负载
+- **参数**：无
+
 **def start_robot()**:
 - **功能**：打开使能
 - **参数**：无
@@ -232,6 +292,14 @@ elephant_client.start_client()
 **def _state_off()**:
 - **功能**：关闭使能
 - **参数**：无
+
+**def enable_manual_brake_control(enable=True)**:
+- **功能**：启用或禁用手动制动控制
+- **参数**：`enable`（可选）：True 启用，False 禁用，默认为 True
+
+**def release_joint_brake(joint, release=True)**:
+- **功能**：释放或锁定指定关节的制动器
+- **参数**：指定关节[0代表j1,1代表j2,2代表j3,3代表j4,4代表j5,5代表j6]，True 释放，False 锁定
 
 **def task_stop()**:
 - **功能**：任务暂停
@@ -244,6 +312,10 @@ elephant_client.start_client()
 **def jog_coord(axis_str, direction, speed)**:
 - **功能**： 控制机器人按照指定的坐标轴方向持续移动
 - **参数**：笛卡尔的方向[x/y/z/rx/ry/rz],主要控制机器臂移动的方向[-1=负方向 ，0=停止，1=正方向],机器人运动的速度
+
+**def set_free_move_mode(on=True)**:
+- **功能**：启用或禁用自由移动模式
+- **参数**：`on`（可选）：True 启用，False 禁用，默认为 True
   
 **def get_digital_in(pin_number)**:
 - **功能**：获取输入引脚信号
@@ -256,6 +328,18 @@ elephant_client.start_client()
 **def set_digital_out(pin_number, pin_signal)**:
 - **功能**：设置输出引脚信号
 - **参数**：引脚序号[0 ~ 5 对应底座电气接口 OUT 1 ~ 6 ; 16 ~ 17 对应机械臂末端电气接口 OUT 1 ~ 2]，引脚状态[0=低电平，1=高电平]
+
+**def get_analog_in(pin_number)**:
+- **功能**：获取模拟输入引脚值
+- **参数**：引脚序号[0-63]
+
+**def get_analog_out(pin_number)**:
+- **功能**：获取模拟输出引脚值
+- **参数**：引脚序号[0-63]
+
+**def set_analog_out(pin_number, pin_value)**:
+- **功能**：设置模拟输出引脚值
+- **参数**：引脚序号[0-63]，引脚值
   
 **def get_acceleration()**:
 - **功能**：获取机器人的加速度
@@ -269,6 +353,10 @@ elephant_client.start_client()
 - **功能**：等待到上一个运动命令完成为止
 - **参数**：无
 
+**def is_in_position(coords, jog_mode)**:
+- **功能**：判断机器人是否到达指定位置
+- **参数**：坐标或角度（列表类型），运动模式[0代表角度，1代表坐标]
+
 **def wait(seconds)**:
 - **功能**：等待时长(以秒为单位)
 - **参数**：无
@@ -281,9 +369,41 @@ elephant_client.start_client()
 - **功能**：获取一个变量的值
 - **参数**：变量名（字符串类型）
 
+**def program_open(file_path)**:
+- **功能**：打开机器人上的程序文件
+- **参数**：程序文件路径（字符串类型）
+
+**def program_run(start_line)**:
+- **功能**：从指定行开始运行程序
+- **参数**：起始行号，第一行为0
+
+**def read_text_file(remote_filename)**:
+- **功能**：读取机器人上的文本文件内容
+- **参数**：机器人上的文件路径（字符串类型）
+
+**def upload_file(local_filename, remote_filename)**:
+- **功能**：上传文件到机器人
+- **参数**：本地文件路径（字符串类型），机器人上的文件路径（字符串类型）
+
 **def jog_relative(joint_id, angle, speed, mode)**:
 - **功能**：以当前位置往某个坐标轴方向进行相对运动，或是以当前关节角度往某个关节的角度进行相对运动
 - **参数**：相对运动的方向或角度['J1'——'J6', 'X', 'Y', 'Z', 'RX', 'RY', 'RZ'],相对移动的距离或角度,移动速度,运动模式[0 或 1 ]
+
+**def init_ele_gripper()**:
+- **功能**：初始化电动夹爪
+- **参数**：无
+
+**def set_ele_gripper_open()**:
+- **功能**：完全张开电动夹爪
+- **参数**：无
+
+**def set_ele_gripper_close()**:
+- **功能**：完全闭合电动夹爪
+- **参数**：无
+
+**def set_gripper_enabled(enabled)**:
+- **功能**：设置自适应夹爪使能
+- **参数**：0或1[0代表不使能，1代表使能]
 
 **def set_gripper_mode(mode)**:
 - **功能**：设置自适应夹爪控制模式
@@ -304,6 +424,14 @@ elephant_client.start_client()
 **def get_joint_current(joint)**:
 - **功能**：获取各个关节的电流
 - **参数**：关节[0-5]
+
+**def get_joint_loss_pkg(joint_number)**:
+- **功能**：获取指定关节的丢包计数
+- **参数**：指定关节[0代表j1,1代表j2,2代表j3,3代表j4,4代表j5,5代表j6]
+
+**def set_servos_calibration()**:
+- **功能**：将当前姿态校准为机器人零位
+- **参数**：无
 
 **def force_get_firmware(ID)**:
 - **功能**：获取力控夹爪固件版本
@@ -379,6 +507,22 @@ elephant_client.start_client()
 - **功能**：设置力控夹爪绝对角度
 - **参数**：夹爪ID[1-254]，角度[0-100]
 
+**def force_pause(ID)**:
+- **功能**：暂停力控夹爪运动
+- **参数**：夹爪ID[1-254]
+
+**def force_resume(ID)**:
+- **功能**：恢复力控夹爪运动
+- **参数**：夹爪ID[1-254]
+
+**def force_stop(ID)**:
+- **功能**：停止力控夹爪运动
+- **参数**：夹爪ID[1-254]
+
+**def froce_get_queuecount(ID)**:
+- **功能**：获取力控夹爪指令队列数量
+- **参数**：夹爪ID[1-254]
+
 **def hand_get_firmware(ID)**:
 - **功能**：获取三指灵巧手版本
 - **参数**：夹爪ID[1-254]
@@ -448,6 +592,22 @@ elephant_client.start_client()
 - **功能**：获取三指灵巧手全关节角度
 - **参数**：夹爪ID[1-254]
 
+**def get_five_fingers_angles(ID)**:
+- **功能**：获取五指灵巧手全关节角度
+- **参数**：夹爪ID[0-255]
+
+**def set_five_fingers_angles(ID, angles)**:
+- **功能**：设置五指灵巧手全关节角度
+- **参数**：
+  - 夹爪ID[0-255]
+  - 角度 :
+      - 关节1：范围2.26~36.76°
+      - 关节2：范围100.22~178.37°
+      - 关节3：范围97.81~176.06°
+      - 关节4：范围101.38~176.54°
+      - 关节5：范围98.84~174.86°
+      - 关节6：范围0~90°
+
 **def hand_set_catch(ID，pose, value, num=0)**:
 - **功能**：设置三指灵巧手手势动作
 - **参数**：夹爪ID[1-254]，模式[0-4]，阈值[0-5, 模式为4时，阈值[0-20]]，空闲标志[函数带上num参数时手势运动的关节与其他关节都会移动，不加上num参数时只运动对应模式的关节]
@@ -467,6 +627,10 @@ elephant_client.start_client()
 **def get_end_bt_status()**:
 - **功能**：获取630末端ATOM固件按键状态
 - **参数**：无
+
+**def set_end_color(red, green, blue)**:
+- **功能**：设置末端ATOM灯颜色
+- **参数**：红色[0-255]，绿色[0-255]，蓝色[0-255]
 
 
 
