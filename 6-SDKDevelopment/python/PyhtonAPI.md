@@ -87,6 +87,10 @@ elephant_client.start_client()
 - **Function**: Close TCP connection
 - **Parameters**: None
 
+**def detect_robot()**:
+- **Function**: Read the model number
+- **Parameters**: None
+
 **def get_ip()**:
 - **Function**: Get the IP address and port of the currently connected robot
 - **Parameters**: None
@@ -94,26 +98,6 @@ elephant_client.start_client()
 **def set_ip(host, port)**:
 - **Function**: Set the robot IP address and port
 - **Parameters**: Robot IP address (string type), port
-
-**def send_command(command)**:
-- **Function**: Send instructions to the server
-- **Parameter**: instruction (string type)
-
-**def string_to_coords(data)**:
-- **Function**: Convert string type data to list type data
-- **Parameter**: String type data
-
-**def string_to_double(data)**:
-- **Function**: Convert string type data to double precision floating point data
-- **Parameter**: String type data
-
-**def string_to_int(data)**:
-- **Function**: Convert string type data to integer type data
-- **Parameter**: String type data
-  
-**def invalid_coords()**:
-- **Function**: Return an invalid Cartesian coordinate to the server
-- **Parameters**: None
 
 **def get_angles()**:
 - **Function**: Request the current joint angle information from the server
@@ -179,7 +163,7 @@ elephant_client.start_client()
 - **Function**: Recover after a collision or other error is detected
 - **Parameters**: None
 
-**def read_next_error(data)**:
+**def read_next_error()**:
 - **FEATURE**: Robot error detection
 - **Parameters**: None
 
@@ -231,10 +215,6 @@ elephant_client.start_client()
 - **Function**: Turn on the robot enable
 - **Parameters**: None
 
-**def _state_off()**:
-- **Function**: Disable Enable
-- **Parameters**: None
-
 **def enable_manual_brake_control(enable=True)**:
 - **Function**: Enable or disable manual brake control
 - **Parameters**: `enable` (optional): True to enable, False to disable, default is True
@@ -261,7 +241,7 @@ elephant_client.start_client()
   
 **def get_digital_in(pin_number)**:
 - **Function**: Get input pin signal
-- **Parameter**:Pin number [0 ~ 5 corresponds to the base electrical interface OUT 1 ~ 6; 16 ~ 17 corresponds to the end of the robot electrical interface OUT 1 ~ 2]
+- **Parameter**:Pin number [0 ~ 5 corresponds to the base electrical interface IN 1 ~ 6; 16 ~ 17 corresponds to the end of the robot electrical interface IN 1 ~ 2]
 
 **def get_digital_out(pin_number)**:
 - **Function**: Get output pin signal
@@ -301,7 +281,7 @@ elephant_client.start_client()
 
 **def wait(seconds)**:
 - **Function**: Waiting time (in seconds)
-- **Parameters**: None
+- **Parameters**: Wait seconds
   
 **def assign_variable(var_name, var_value)**:
 - **Function**: Assign values to defined variables
@@ -363,8 +343,8 @@ elephant_client.start_client()
 - **Function**: Set the adaptive gripper opening stroke
 - **Parameter**: Stroke [0-100], speed [1-100]
 
-**def get_joint_current(joint)**:
-- **Function**: Get the current of each joint
+**def get_joint_current(joint_number)**:
+- **Function**: Get the current of the specified joint
 - **Parameter**: Joint [0-5]
 
 **def get_joint_loss_pkg(joint_number)**:
@@ -403,8 +383,8 @@ elephant_client.start_client()
 - **Function**: Obtain the motion angle of the force control gripper
 - **Parameter**: Claw ID [1-254]
 
-**def force_get_angle(ID)**:
-- **Function**: Obtain the motion angle of the force control gripper
+**def force_set_calibrate(ID)**:
+- **Function**: Calibrate the force control gripper
 - **Parameter**: Claw ID [1-254]
 
 **def force_get_gripper(ID)**:
@@ -432,7 +412,7 @@ elephant_client.start_client()
 - **Parameters**: Claw ID [1-254], Speed [0-100]
 
 **def force_get_speed(ID)**:
-- **Function**: Set the movement speed of the force control gripper
+- **Function**: Obtain the movement speed of the force control gripper
 - **Parameter**: Claw ID [1-254]
 
 **def force_get_open(ID)**:
@@ -442,10 +422,6 @@ elephant_client.start_client()
 **def force_get_close(ID)**:
 - **Function**: Obtain the closing angle of the force control gripper IO
 - **Parameter**: Claw ID [1-254]
-
-**def force_set_absangle(ID，value)**:
-- **Function**: Set the absolute angle of the force control gripper
-- **Parameter**: Claw ID [1-254], angle [0-100]
 
 **def force_set_absangle(ID，value)**:
 - **Function**: Set the absolute angle of the force control gripper
@@ -466,6 +442,10 @@ elephant_client.start_client()
 **def froce_get_queuecount(ID)**:
 - **Function**: Get the command queue count of the force control gripper
 - **Parameters**: Claw ID [1-254]
+
+**def hand_get_firmware(ID)**:
+- **Function**: Get the firmware version of the three finger dexterous hand
+- **Parameter**: Claw ID [1-254]
 
 **def hand_get_modified(ID)**:
 - **Function**: Get updated versions of the three finger dexterous hand
@@ -490,7 +470,7 @@ elephant_client.start_client()
   - Joint [1-6]
   - value [0-100]
 
-**def hand_get_joint_angle(ID，jiont，value)**:
+**def hand_get_joint_angle(ID，jiont)**:
 - **Function**: Read the joint angle of a three finger dexterous hand
 - **Parameters**: Claw ID [1-254], Joint [1-6]
 
