@@ -145,6 +145,10 @@ elephant_client.start_client()
 - **功能**：关闭TCP连接
 - **参数**：无
 
+**def detect_robot()**:
+- **功能**：读取机型编号
+- **参数**：无
+
 **def get_ip()**:
 - **功能**：获取当前连接的机器人IP地址和端口
 - **参数**：无
@@ -152,26 +156,6 @@ elephant_client.start_client()
 **def set_ip(host, port)**:
 - **功能**：设置机器人IP地址和端口
 - **参数**：机器人IP地址（字符串类型），端口
-
-**def send_command(command)**:
-- **功能**：发送指令给服务器
-- **参数**：指令(字符串类型)
-
-**def string_to_coords(data)**:
-- **功能**：字符串类型数据转列表类型数据
-- **参数**：字符串类型数据
-
-**def string_to_double(data)**:
-- **功能**：字符串类型数据转双精度浮点型数据
-- **参数**：字符串类型数据
-
-**def string_to_int(data)**:
-- **功能**：字符串类型数据转整型数据
-- **参数**：字符串类型数据
-  
-**def invalid_coords()**:
-- **功能**：给服务器返回一个无效的笛卡尔坐标
-- **参数**：无
 
 **def get_angles()**:
 - **功能**：向服务器请求当前各个关节角度信息
@@ -237,7 +221,7 @@ elephant_client.start_client()
 - **功能**：检测到碰撞或其他错误后恢复
 - **参数**：无
 
-**def read_next_error(data)**:
+**def read_next_error()**:
 - **功能**：机器人错误检测
 - **参数**：无
 
@@ -289,10 +273,6 @@ elephant_client.start_client()
 - **功能**：打开使能
 - **参数**：无
 
-**def _state_off()**:
-- **功能**：关闭使能
-- **参数**：无
-
 **def enable_manual_brake_control(enable=True)**:
 - **功能**：启用或禁用手动制动控制
 - **参数**：`enable`（可选）：True 启用，False 禁用，默认为 True
@@ -319,7 +299,7 @@ elephant_client.start_client()
   
 **def get_digital_in(pin_number)**:
 - **功能**：获取输入引脚信号
-- **参数**：引脚序号[0 ~ 5 对应底座电气接口 OUT 1 ~ 6 ; 16 ~ 17 对应机械臂末端电气接口 OUT 1 ~ 2]
+- **参数**：引脚序号[0 ~ 5 对应底座电气接口 IN 1 ~ 6 ; 16 ~ 17 对应机械臂末端电气接口 IN 1 ~ 2]
 
 **def get_digital_out(pin_number)**:
 - **功能**：获取输出引脚信号
@@ -359,7 +339,7 @@ elephant_client.start_client()
 
 **def wait(seconds)**:
 - **功能**：等待时长(以秒为单位)
-- **参数**：无
+- **参数**：等待秒数
   
 **def assign_variable(var_name, var_value)**:
 - **功能**：给定义好的变量赋值
@@ -421,8 +401,8 @@ elephant_client.start_client()
 - **功能**：设置自适应夹爪张开行程
 - **参数**：行程[0-100],速度[1-100]
 
-**def get_joint_current(joint)**:
-- **功能**：获取各个关节的电流
+**def get_joint_current(joint_number)**:
+- **功能**：获取指定关节的电流
 - **参数**：关节[0-5]
 
 **def get_joint_loss_pkg(joint_number)**:
@@ -492,7 +472,7 @@ elephant_client.start_client()
 - **参数**：夹爪ID[1-254]，速度[0-100]
 
 **def force_get_speed(ID)**:
-- **功能**：设置力控夹爪运动速度
+- **功能**：获取力控夹爪运动速度
 - **参数**：夹爪ID[1-254]
 
 **def force_get_open(ID)**:
@@ -547,7 +527,7 @@ elephant_client.start_client()
 - **功能**：设置三指灵巧手单关节运动
 - **参数**：夹爪ID[1-254]，关节[1-6]，角度[0-100]
 
-**def hand_get_joint_angle(ID，jiont，value)**:
+**def hand_get_joint_angle(ID，jiont)**:
 - **功能**：读取三指灵巧手关节角度
 - **参数**：夹爪ID[1-254]，关节[1-6]
 
